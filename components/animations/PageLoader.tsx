@@ -18,25 +18,25 @@ const HIGH_ENERGY_QUOTES: QuoteEntry[] = [
     series: "SUITS",
   },
   {
-    threshold: 22,
+    threshold: 20,
     quote: "Chaos isn't a pit. Chaos is a ladder.",
     speaker: "Petyr Baelish",
     series: "GAME OF THRONES",
   },
   {
-    threshold: 44,
+    threshold: 40,
     quote: "You don't send a puppy to clean a wolf's mess.",
     speaker: "Harvey Specter",
     series: "SUITS",
   },
   {
-    threshold: 66,
+    threshold: 60,
     quote: "You have to be a killer.",
     speaker: "Logan Roy",
     series: "SUCCESSION",
   },
   {
-    threshold: 84,
+    threshold: 80,
     quote: "I am not in danger. I am the danger.",
     speaker: "Walter White",
     series: "BREAKING BAD",
@@ -60,32 +60,36 @@ export function PageLoader({ children }: PageLoaderProps) {
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
-    const durationMs = 2800;
-    const stepMs = 28;
-    const increment = 100 / (durationMs / stepMs);
+    const durationMs = 4600;
+    let frameId = 0;
+    let startTime: number | null = null;
 
-    const timer = window.setInterval(() => {
-      setProgress((prev) => {
-        const next = prev + increment;
-        if (next >= 100) {
-          window.clearInterval(timer);
-          return 100;
-        }
-        return next;
-      });
-    }, stepMs);
+    const tick = (now: number) => {
+      if (startTime === null) startTime = now;
+      const elapsed = now - startTime;
+      const linear = Math.min(1, elapsed / durationMs);
+      // Smooth sine ease-in-out curve for steady, fluid counting
+      const eased = -(Math.cos(Math.PI * linear) - 1) / 2;
+      setProgress(eased * 100);
+
+      if (linear < 1) {
+        frameId = window.requestAnimationFrame(tick);
+      }
+    };
+
+    frameId = window.requestAnimationFrame(tick);
 
     return () => {
-      window.clearInterval(timer);
+      window.cancelAnimationFrame(frameId);
       document.body.style.overflow = prevOverflow;
     };
   }, [prefersReducedMotion, dismissed]);
 
   useEffect(() => {
-    if (progress < 100 || dismissed) return;
+    if (progress < 99.9 || dismissed) return;
     const timeout = window.setTimeout(() => {
       setDismissed(true);
-    }, 320);
+    }, 450);
     return () => window.clearTimeout(timeout);
   }, [progress, dismissed]);
 
@@ -102,8 +106,8 @@ export function PageLoader({ children }: PageLoaderProps) {
           <motion.div
             key="portfolio-loader"
             initial={{ y: 0, opacity: 1 }}
-            exit={{ y: "-100%", opacity: 0.98 }}
-            transition={{ duration: 0.65, ease: [0.76, 0, 0.24, 1] }}
+            exit={{ y: "-100%", opacity: 0.96 }}
+            transition={{ duration: 0.85, ease: [0.76, 0, 0.24, 1] }}
             role="status"
             aria-live="polite"
             aria-label={`Loading portfolio: ${rounded}%`}
@@ -148,23 +152,26 @@ export function PageLoader({ children }: PageLoaderProps) {
                 <span className="text-accent">%</span>
               </div>
 
-              {/* Progress Bar */}
+              {/* GPU-composited Progress Bar */}
               <div className="mt-6 h-1.5 w-full max-w-md overflow-hidden rounded-full border border-border bg-secondary-bg">
                 <div
-                  className="h-full rounded-full bg-gradient-to-r from-accent via-accent-secondary to-accent transition-all duration-75 ease-out"
-                  style={{ width: `${rounded}%` }}
+                  className="h-full w-full rounded-full bg-gradient-to-r from-accent via-accent-secondary to-accent will-change-transform"
+                  style={{
+                    transform: `scaleX(${Math.min(1, progress / 100)})`,
+                    transformOrigin: "left center",
+                  }}
                 />
               </div>
 
               {/* Dynamic High-Energy Quote Stage */}
-              <div className="mt-10 min-h-[120px] w-full max-w-2xl">
+              <div className="mt-10 min-h-[124px] w-full max-w-2xl">
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={activeQuote.quote}
-                    initial={{ opacity: 0, y: 10 }}
+                    initial={{ opacity: 0, y: 12 }}
                     animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -10 }}
-                    transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                    exit={{ opacity: 0, y: -12 }}
+                    transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
                     className="rounded-xl border border-border bg-card/85 px-6 py-5 backdrop-blur-sm"
                   >
                     <p className="font-heading text-xl italic text-foreground sm:text-2xl">
@@ -196,7 +203,7 @@ export function PageLoader({ children }: PageLoaderProps) {
         aria-hidden={!isDone}
         className={
           isDone
-            ? "opacity-100 transition-opacity duration-500"
+            ? "opacity-100 transition-opacity duration-700"
             : "opacity-0 pointer-events-none"
         }
       >
