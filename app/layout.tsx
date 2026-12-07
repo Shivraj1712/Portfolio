@@ -1,43 +1,64 @@
 import type { Metadata } from "next";
-import { Space_Grotesk, Manrope, JetBrains_Mono } from "next/font/google";
+import {
+  Inter,
+  Cormorant_Garamond,
+  Great_Vibes,
+  JetBrains_Mono,
+} from "next/font/google";
 import "./globals.css";
 import { cn } from "@/lib/utils";
+import { SOCIAL_LINKS } from "@/data/social";
 
-const manrope = Manrope({
+const inter = Inter({
   subsets: ["latin"],
   variable: "--font-sans",
+  display: "swap",
 });
 
-const spaceGrotesk = Space_Grotesk({
+const cormorantGaramond = Cormorant_Garamond({
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
   variable: "--font-heading",
+  display: "swap",
+});
+
+const greatVibes = Great_Vibes({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-calligraphy",
+  display: "swap",
 });
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
   variable: "--font-mono",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
   title: {
-    default: "Shivrajsinh Maharaul | Backend Developer & Tech Enthusiast",
-    template: "%s | Shivrajsinh Maharaul"
+    default: "Shivrajsinh Maharaul — Backend Engineer | Go | C++ | Computer Science",
+    template: "%s | Shivrajsinh Maharaul",
   },
-  description: "Official portfolio of Shivrajsinh Maharaul. Backend developer building web applications, designing APIs, and deploying cloud services.",
+  description:
+    "Developer portfolio of Shivrajsinh Maharaul — Computer Science student focused on Go backend engineering, REST API architecture, PostgreSQL systems, and authentication.",
   keywords: [
     "Shivrajsinh Maharaul",
-    "Shivraj Maharaul",
-    "Shivraj Backend",
-    "Go Developer",
-    "Golang Software Engineer",
-    "Fullstack Developer",
-    "Vercel Next.js Developer"
+    "Backend Engineer",
+    "Go",
+    "Golang",
+    "C++",
+    "Computer Science",
+    "PostgreSQL",
+    "Fiber",
+    "SpendGrid",
+    "Lattice",
   ],
-  metadataBase: new URL("https://shivrajportfolio.vercel.app/"),
+  metadataBase: new URL(SOCIAL_LINKS.portfolio),
   alternates: {
     canonical: "/",
   },
-  generator: "Next.js",
   applicationName: "Shivrajsinh Maharaul Portfolio",
   category: "technology",
   robots: {
@@ -46,31 +67,33 @@ export const metadata: Metadata = {
     googleBot: {
       index: true,
       follow: true,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
     },
   },
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://shivrajportfolio.vercel.app/",
-    title: "Shivrajsinh Maharaul | Portfolio",
-    description: "Explore backend API design, React frontends, and cloud deployment pipelines.",
-    siteName: "Shivrajsinh Maharaul Portfolio",
+    url: SOCIAL_LINKS.portfolio,
+    title: "Shivrajsinh Maharaul — Backend Engineer | Go | C++ | Computer Science",
+    description:
+      "Backend engineering portfolio featuring SpendGrid, Lattice, and architectural case studies.",
+    siteName: "Shivrajsinh Maharaul",
     images: [
       {
         url: "/profile.jpeg",
         width: 1200,
         height: 630,
-        alt: "Shivrajsinh Maharaul Portfolio Preview",
+        alt: "Shivrajsinh Maharaul — Backend Engineer",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Shivrajsinh Maharaul | Software Developer",
-    description: "Explore the technical projects and full-stack capabilities of Shivrajsinh Maharaul.",
+    title: "Shivrajsinh Maharaul — Backend Engineer | Go | C++ | Computer Science",
+    description:
+      "Backend systems, PostgreSQL data models, and Go REST API architecture.",
     images: ["/profile.jpeg"],
   },
   icons: {
@@ -79,8 +102,8 @@ export const metadata: Metadata = {
     apple: "/profile.jpeg",
   },
   verification: {
-    google: "vIecXgZBxrLoQM0nJpiOvJPl7fgnjUs3Vt0xEuWzRIE"
-  }
+    google: "vIecXgZBxrLoQM0nJpiOvJPl7fgnjUs3Vt0xEuWzRIE",
+  },
 };
 
 export default function RootLayout({
@@ -91,45 +114,52 @@ export default function RootLayout({
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Person",
-    "name": "Shivrajsinh Maharaul",
-    "url": "https://shivrajportfolio.vercel.app/",
-    "image": "https://shivrajportfolio.vercel.app/profile.jpeg",
-    "jobTitle": "Backend Developer & Tech Enthusiast",
-    "knowsAbout": [
-      "Backend Development",
-      "Go (Golang)",
-      "Database Optimization",
-      "Next.js Portfolio Design",
-      "React"
+    name: "Shivrajsinh Maharaul",
+    url: SOCIAL_LINKS.portfolio,
+    image: `${SOCIAL_LINKS.portfolio}profile.jpeg`,
+    jobTitle: "Backend Engineer | Go | C++ | Computer Science",
+    email: SOCIAL_LINKS.mailto,
+    address: {
+      "@type": "PostalAddress",
+      addressRegion: "Gujarat",
+      addressCountry: "IN",
+    },
+    knowsAbout: [
+      "Go",
+      "C++",
+      "REST API Design",
+      "PostgreSQL",
+      "Application Architecture",
+      "Authentication and Authorization",
+      "Redis",
     ],
-    "sameAs": [
-      "https://github.com/Shivraj1712/",
-      "https://www.linkedin.com/in/shivrajsinh-maharaul-677379321/"
-    ]
+    sameAs: [SOCIAL_LINKS.github, SOCIAL_LINKS.linkedin],
   };
 
   return (
     <html
       lang="en"
       className={cn(
-        "h-full",
-        "antialiased",
-        manrope.variable,
-        spaceGrotesk.variable,
+        "dark h-full",
+        inter.variable,
+        cormorantGaramond.variable,
+        greatVibes.variable,
         jetbrainsMono.variable
       )}
     >
-      <head />
-      <body className="min-h-full flex flex-col justify-between selection:bg-accent selection:text-accent-foreground font-sans">
+      <body className="min-h-full flex flex-col font-sans bg-background text-foreground">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:bg-accent focus:text-background focus:px-4 focus:py-2 focus:rounded-md focus:text-xs focus:font-mono"
+        >
+          Skip to content
+        </a>
         <script
           key="structured-data"
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-        
-        <main className="w-full flex-grow relative">
-          {children}
-        </main>
+        {children}
       </body>
     </html>
   );
