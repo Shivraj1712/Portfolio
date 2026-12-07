@@ -18,25 +18,19 @@ const HIGH_ENERGY_QUOTES: QuoteEntry[] = [
     series: "SUITS",
   },
   {
-    threshold: 20,
+    threshold: 25,
     quote: "Chaos isn't a pit. Chaos is a ladder.",
     speaker: "Petyr Baelish",
     series: "GAME OF THRONES",
   },
   {
-    threshold: 40,
-    quote: "You don't send a puppy to clean a wolf's mess.",
-    speaker: "Harvey Specter",
-    series: "SUITS",
-  },
-  {
-    threshold: 60,
+    threshold: 50,
     quote: "You have to be a killer.",
     speaker: "Logan Roy",
     series: "SUCCESSION",
   },
   {
-    threshold: 80,
+    threshold: 75,
     quote: "I am not in danger. I am the danger.",
     speaker: "Walter White",
     series: "BREAKING BAD",
@@ -60,7 +54,7 @@ export function PageLoader({ children }: PageLoaderProps) {
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
-    const durationMs = 4600;
+    const durationMs = 9500;
     let frameId = 0;
     let startTime: number | null = null;
 
@@ -68,9 +62,7 @@ export function PageLoader({ children }: PageLoaderProps) {
       if (startTime === null) startTime = now;
       const elapsed = now - startTime;
       const linear = Math.min(1, elapsed / durationMs);
-      // Smooth sine ease-in-out curve for steady, fluid counting
-      const eased = -(Math.cos(Math.PI * linear) - 1) / 2;
-      setProgress(eased * 100);
+      setProgress(linear * 100);
 
       if (linear < 1) {
         frameId = window.requestAnimationFrame(tick);
@@ -89,7 +81,7 @@ export function PageLoader({ children }: PageLoaderProps) {
     if (progress < 99.9 || dismissed) return;
     const timeout = window.setTimeout(() => {
       setDismissed(true);
-    }, 450);
+    }, 550);
     return () => window.clearTimeout(timeout);
   }, [progress, dismissed]);
 
@@ -168,10 +160,10 @@ export function PageLoader({ children }: PageLoaderProps) {
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={activeQuote.quote}
-                    initial={{ opacity: 0, y: 12 }}
+                    initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -12 }}
-                    transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
+                    exit={{ opacity: 0, y: -10 }}
+                    transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
                     className="rounded-xl border border-border bg-card/85 px-6 py-5 backdrop-blur-sm"
                   >
                     <p className="font-heading text-xl italic text-foreground sm:text-2xl">
